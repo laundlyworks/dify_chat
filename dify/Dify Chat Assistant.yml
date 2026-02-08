@@ -1,0 +1,1127 @@
+app:
+  description: '汎用チャットアシスタント。テキスト会話、画像認識、PDF/ドキュメント分析に対応。
+
+    フロントエンドのChat App (index.html) から /chat-messages API経由で利用する。
+
+    通常チャットモードではSonnet/Opus/Haikuから選択可能。要約モードはOpus固定。'
+  icon: 🤖
+  icon_background: '#7C6FE0'
+  mode: advanced-chat
+  name: Dify Chat Assistant
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/anthropic:0.3.1@ce000ec906026c1e88e63df5d0299816358f6452691050abcab91324e3e1a77e
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions: []
+      allowed_file_types:
+      - image
+      - document
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: true
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 5
+    opening_statement: 'お手伝いできることはありますか？
+
+      テキストでの質問のほか、画像やドキュメントのアップロードにも対応しています。'
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - このアプリで何ができますか？
+    - 画像を分析してください
+    - 会話要約モードで議事録を整理してください
+    - コードを書いてください
+    suggested_questions_after_answer:
+      enabled: true
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    # Start → 現在時刻取得
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: node-start-source-1769700000000-target
+      selected: false
+      source: node-start
+      sourceHandle: source
+      target: '1769700000000'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    # 現在時刻取得 → ドキュメントフィルタ
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1769700000000-source-1769657823695-target
+      selected: false
+      source: '1769700000000'
+      sourceHandle: source
+      target: '1769657823695'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    # ドキュメントフィルタ → ドキュメント抽出
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: document-extractor
+      id: 1769657823695-source-1769609910330-target
+      selected: false
+      source: '1769657823695'
+      sourceHandle: source
+      target: '1769609910330'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    # ドキュメント抽出 → モデル値取得
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1769609910330-source-1769800000000-target
+      selected: false
+      source: '1769609910330'
+      sourceHandle: source
+      target: '1769800000000'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    # モデル値取得 → IF/ELSE(docs)
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1769800000000-source-1769612716013-target
+      selected: false
+      source: '1769800000000'
+      sourceHandle: source
+      target: '1769612716013'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    # IF/ELSE(docs) True → モデル分岐IF1 (sonnet?)
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 1769612716013-true-1769800001000-target
+      selected: false
+      source: '1769612716013'
+      sourceHandle: 'true'
+      target: '1769800001000'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    # IF/ELSE(docs) False → 要約LLM
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1769612716013-false-1769612738576-target
+      selected: false
+      source: '1769612716013'
+      sourceHandle: 'false'
+      target: '1769612738576'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    # モデル分岐IF1 True (opus) → メインLLM-Opus
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1769800001000-true-1769567159726-target
+      selected: false
+      source: '1769800001000'
+      sourceHandle: 'true'
+      target: '1769567159726'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    # モデル分岐IF1 False → モデル分岐IF2 (sonnet?)
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 1769800001000-false-1769800002000-target
+      selected: false
+      source: '1769800001000'
+      sourceHandle: 'false'
+      target: '1769800002000'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    # モデル分岐IF2 True (sonnet) → メインLLM-Sonnet
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1769800002000-true-1769800005000-target
+      selected: false
+      source: '1769800002000'
+      sourceHandle: 'true'
+      target: '1769800005000'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    # モデル分岐IF2 False (haiku) → メインLLM-Haiku
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1769800002000-false-1769800006000-target
+      selected: false
+      source: '1769800002000'
+      sourceHandle: 'false'
+      target: '1769800006000'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    # メインLLM-Sonnet → 回答
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1769800005000-source-1769567045133-target
+      selected: false
+      source: '1769800005000'
+      sourceHandle: source
+      target: '1769567045133'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    # メインLLM-Opus → 回答
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1769567159726-source-1769567045133-target
+      selected: false
+      source: '1769567159726'
+      sourceHandle: source
+      target: '1769567045133'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    # メインLLM-Haiku → 回答
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1769800006000-source-1769567045133-target
+      selected: false
+      source: '1769800006000'
+      sourceHandle: source
+      target: '1769567045133'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    # 要約LLM → 回答
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1769612738576-source-1769567045133-target
+      selected: false
+      source: '1769612738576'
+      sourceHandle: source
+      target: '1769567045133'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    # ========== Start Node ==========
+    - data:
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - default: chat
+          hint: ''
+          label: mode
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: mode
+        - default: opus
+          hint: 'sonnet / opus / haiku'
+          label: model
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: model
+      height: 109
+      id: node-start
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      type: custom
+      width: 242
+    # ========== 現在時刻取得 ==========
+    - data:
+        code: |
+          from datetime import datetime, timezone, timedelta
+
+          def main() -> dict:
+              """
+              現在時刻を取得する（日本標準時 JST）
+              """
+              jst = timezone(timedelta(hours=9))
+              now = datetime.now(jst)
+
+              return {
+                  "current_datetime": now.strftime("%Y年%m月%d日 %H:%M:%S"),
+                  "current_date": now.strftime("%Y年%m月%d日"),
+                  "current_time": now.strftime("%H:%M:%S"),
+                  "day_of_week": ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"][now.weekday()],
+                  "iso_format": now.isoformat()
+              }
+        code_language: python3
+        outputs:
+          current_datetime:
+            children: null
+            type: string
+          current_date:
+            children: null
+            type: string
+          current_time:
+            children: null
+            type: string
+          day_of_week:
+            children: null
+            type: string
+          iso_format:
+            children: null
+            type: string
+        selected: false
+        title: 現在時刻取得
+        type: code
+        variables: []
+      height: 52
+      id: '1769700000000'
+      position:
+        x: 380
+        y: 282
+      positionAbsolute:
+        x: 380
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    # ========== ドキュメントフィルタ ==========
+    - data:
+        code: |
+          def main(files: list) -> dict:
+              """
+              sys.filesからドキュメントファイルのみを抽出する。
+              画像ファイルは除外し、LLMのVision機能で直接処理される。
+              """
+              document_files = []
+              image_extensions = {'.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.svg', '.ico'}
+              image_mime_prefixes = ('image/',)
+
+              for file in files:
+                  # 方法1: Difyのtypeフィールドをチェック
+                  file_type = file.get('type', '')
+                  if file_type == 'image':
+                      continue
+
+                  # 方法2: mime_typeをチェック
+                  mime_type = file.get('mime_type', '') or ''
+                  if mime_type.startswith(image_mime_prefixes):
+                      continue
+
+                  # 方法3: 拡張子をチェック（フォールバック）
+                  ext = file.get('extension', '')
+                  if not ext:
+                      filename = file.get('filename', '') or file.get('name', '') or ''
+                      if '.' in filename:
+                          ext = '.' + filename.rsplit('.', 1)[-1].lower()
+                  if ext.lower().lstrip('.') in {e.lstrip('.') for e in image_extensions}:
+                      continue
+
+                  # 画像以外をドキュメントとして追加
+                  document_files.append(file)
+
+              return {
+                  "documents": document_files
+              }
+        code_language: python3
+        outputs:
+          documents:
+            children: null
+            type: array[object]
+        selected: false
+        title: ドキュメントフィルタ
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - files
+          value_type: array[file]
+          variable: files
+      height: 52
+      id: '1769657823695'
+      position:
+        x: 680
+        y: 282
+      positionAbsolute:
+        x: 680
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    # ========== ドキュメント抽出 ==========
+    - data:
+        is_array_file: true
+        selected: false
+        title: ドキュメント抽出
+        type: document-extractor
+        variable_selector:
+        - '1769657823695'
+        - documents
+      height: 104
+      id: '1769609910330'
+      position:
+        x: 980
+        y: 282
+      positionAbsolute:
+        x: 980
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    # ========== モデル値取得 (Codeノード) ==========
+    - data:
+        code: |
+          def main(model_input: str) -> dict:
+              """
+              入力変数modelを文字列として取得する
+              フォールバック: 取得できない場合は 'opus' を使用
+              """
+              try:
+                  model = str(model_input).lower().strip() if model_input else 'opus'
+                  if model not in ['opus', 'sonnet', 'haiku']:
+                      model = 'opus'
+              except:
+                  model = 'opus'
+              return {
+                  "model_name": model
+              }
+        code_language: python3
+        outputs:
+          model_name:
+            children: null
+            type: string
+        selected: false
+        title: モデル値取得
+        type: code
+        variables:
+        - value_selector:
+          - node-start
+          - model
+          value_type: any
+          variable: model_input
+      height: 52
+      id: '1769800000000'
+      position:
+        x: 1280
+        y: 200
+      positionAbsolute:
+        x: 1280
+        y: 200
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    # ========== IF/ELSE (docs empty?) ==========
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: empty
+            id: f647355d-f360-43b8-ba08-bd8383f00285
+            value: ''
+            varType: array[object]
+            variable_selector:
+            - '1769657823695'
+            - documents
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: ドキュメント判定
+        type: if-else
+      height: 124
+      id: '1769612716013'
+      position:
+        x: 1280
+        y: 350
+      positionAbsolute:
+        x: 1280
+        y: 350
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    # ========== モデル分岐IF1 (opus?) ==========
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: model-check-opus
+            value: 'opus'
+            varType: string
+            variable_selector:
+            - '1769800000000'
+            - model_name
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: モデル=Opus?
+        type: if-else
+      height: 124
+      id: '1769800001000'
+      position:
+        x: 1580
+        y: 150
+      positionAbsolute:
+        x: 1580
+        y: 150
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    # ========== モデル分岐IF2 (sonnet?) ==========
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: model-check-sonnet
+            value: 'sonnet'
+            varType: string
+            variable_selector:
+            - '1769800000000'
+            - model_name
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: モデル=Sonnet?
+        type: if-else
+      height: 124
+      id: '1769800002000'
+      position:
+        x: 1880
+        y: 200
+      positionAbsolute:
+        x: 1880
+        y: 200
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    # ========== メインLLM-Sonnet ==========
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: Sonnetモデルで応答を生成
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            max_tokens: 4096
+            temperature: 0.7
+          mode: chat
+          name: claude-sonnet-4-20250514
+          provider: langgenius/anthropic/anthropic
+        prompt_template:
+        - id: sonnet-system-prompt
+          role: system
+          text: 'SYSTEM プロンプト:
+
+
+            あなたは優秀で親切な汎用AIアシスタントです。
+
+            以下のガイドラインに従って回答してください。
+
+
+            ## 現在時刻
+
+            現在時刻: {{#1769700000000.current_datetime#}} ({{#1769700000000.day_of_week#}})
+
+
+            ## ガイドライン
+
+
+            - ユーザーの言語に合わせて回答してください（日本語で質問されたら日本語で回答）
+
+
+            - 正確で具体的な情報を提供してください
+
+
+            - コードを含む回答では、適切なMarkdownフォーマット（コードブロック、見出し、リスト）を使用してください
+
+
+            - 不明な点がある場合は、推測せずに確認してください
+
+
+            - 画像が添付されている場合は、画像の内容を分析して回答に反映してください
+
+
+            - クエリ内に「[添付ファイルの内容]」セクションがある場合は、そこに含まれるファイル内容（テキスト、コード、設定ファイル等）を理解した上で回答してください
+
+
+            - クエリ内に「[ローカルディレクトリのコンテキスト]」セクションがある場合は、そのファイル構造と内容を理解した上で回答してください
+
+
+            - 「[抽出されたドキュメント内容]」セクションがある場合は、そこに含まれるPDFやドキュメントから抽出されたテキストを理解した上で回答してください
+
+            '
+        - id: sonnet-user-prompt
+          role: user
+          text: '{{#sys.query#}}
+
+            {{#1769609910330.text#}}'
+        selected: false
+        title: メインLLM-Sonnet
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - sys
+            - files
+          enabled: true
+      height: 148
+      id: '1769800005000'
+      position:
+        x: 1880
+        y: 50
+      positionAbsolute:
+        x: 1880
+        y: 50
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    # ========== メインLLM-Opus ==========
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: Opusモデルで応答を生成
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            max_tokens: 4096
+            temperature: 0.7
+          mode: chat
+          name: claude-opus-4-5-20251101
+          provider: langgenius/anthropic/anthropic
+        prompt_template:
+        - id: opus-system-prompt
+          role: system
+          text: 'SYSTEM プロンプト:
+
+
+            あなたは優秀で親切な汎用AIアシスタントです。
+
+            以下のガイドラインに従って回答してください。
+
+
+            ## 現在時刻
+
+            現在時刻: {{#1769700000000.current_datetime#}} ({{#1769700000000.day_of_week#}})
+
+
+            ## ガイドライン
+
+
+            - ユーザーの言語に合わせて回答してください（日本語で質問されたら日本語で回答）
+
+
+            - 正確で具体的な情報を提供してください
+
+
+            - コードを含む回答では、適切なMarkdownフォーマット（コードブロック、見出し、リスト）を使用してください
+
+
+            - 不明な点がある場合は、推測せずに確認してください
+
+
+            - 画像が添付されている場合は、画像の内容を分析して回答に反映してください
+
+
+            - クエリ内に「[添付ファイルの内容]」セクションがある場合は、そこに含まれるファイル内容（テキスト、コード、設定ファイル等）を理解した上で回答してください
+
+
+            - クエリ内に「[ローカルディレクトリのコンテキスト]」セクションがある場合は、そのファイル構造と内容を理解した上で回答してください
+
+
+            - 「[抽出されたドキュメント内容]」セクションがある場合は、そこに含まれるPDFやドキュメントから抽出されたテキストを理解した上で回答してください
+
+            '
+        - id: opus-user-prompt
+          role: user
+          text: '{{#sys.query#}}
+
+            {{#1769609910330.text#}}'
+        selected: false
+        title: メインLLM-Opus
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - sys
+            - files
+          enabled: true
+      height: 148
+      id: '1769567159726'
+      position:
+        x: 2180
+        y: 150
+      positionAbsolute:
+        x: 2180
+        y: 150
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    # ========== メインLLM-Haiku ==========
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: Haikuモデルで応答を生成
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            max_tokens: 4096
+            temperature: 0.7
+          mode: chat
+          name: claude-3-5-haiku-20241022
+          provider: langgenius/anthropic/anthropic
+        prompt_template:
+        - id: haiku-system-prompt
+          role: system
+          text: 'SYSTEM プロンプト:
+
+
+            あなたは優秀で親切な汎用AIアシスタントです。
+
+            以下のガイドラインに従って回答してください。
+
+
+            ## 現在時刻
+
+            現在時刻: {{#1769700000000.current_datetime#}} ({{#1769700000000.day_of_week#}})
+
+
+            ## ガイドライン
+
+
+            - ユーザーの言語に合わせて回答してください（日本語で質問されたら日本語で回答）
+
+
+            - 正確で具体的な情報を提供してください
+
+
+            - コードを含む回答では、適切なMarkdownフォーマット（コードブロック、見出し、リスト）を使用してください
+
+
+            - 不明な点がある場合は、推測せずに確認してください
+
+
+            - 画像が添付されている場合は、画像の内容を分析して回答に反映してください
+
+
+            - クエリ内に「[添付ファイルの内容]」セクションがある場合は、そこに含まれるファイル内容（テキスト、コード、設定ファイル等）を理解した上で回答してください
+
+
+            - クエリ内に「[ローカルディレクトリのコンテキスト]」セクションがある場合は、そのファイル構造と内容を理解した上で回答してください
+
+
+            - 「[抽出されたドキュメント内容]」セクションがある場合は、そこに含まれるPDFやドキュメントから抽出されたテキストを理解した上で回答してください
+
+            '
+        - id: haiku-user-prompt
+          role: user
+          text: '{{#sys.query#}}
+
+            {{#1769609910330.text#}}'
+        selected: false
+        title: メインLLM-Haiku
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - sys
+            - files
+          enabled: true
+      height: 148
+      id: '1769800006000'
+      position:
+        x: 2180
+        y: 350
+      positionAbsolute:
+        x: 2180
+        y: 350
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    # ========== 要約LLM (Opus固定) ==========
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 会話要約専用（Opus固定）
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            max_tokens: 8192
+            temperature: 0.3
+          mode: chat
+          name: claude-opus-4-5-20251101
+          provider: langgenius/anthropic/anthropic
+        prompt_template:
+        - id: 7ca51d7d-339c-4ef7-bec0-8b16710cc224
+          role: system
+          text: 'あなたは会話内容を整理・構造化する専門アシスタントです。
+
+
+            テキストデータ（会議録、インタビュー、対話データ等）を分析し、クリーンで構造化された要約を生成します。
+
+
+            ## 処理フロー
+
+
+            ### Step 1: 不要な要素の除去
+
+
+            以下の要素を自動的に除去・クリーンアップします：
+
+
+            **相槌・フィラー**
+
+
+            - 「うん」「ええ」「はい」「あー」「えーと」「まあ」「なんか」「ほんとに」
+
+
+            - 「そうですね」「なるほど」「確かに」（単独で意味を持たない場合）
+
+
+            **重複表現**
+
+
+            - 同じ内容の繰り返し
+
+
+            - 言い直し・言い換えの冗長部分
+
+
+            **不完全な発話**
+
+
+            - 途切れた文
+
+
+            - 意味不明な断片
+
+
+            ### Step 2: 話者の識別と整理
+
+
+            - 話者ごとに発言を整理
+
+
+            - 発言の時系列を維持
+
+
+            - 対話の流れを明確化
+
+
+            ### Step 3: 要点の抽出と構造化
+
+
+            **抽出する要素**
+
+
+            1. **主要議題**: 議論された主なトピック
+
+
+            2. **決定事項**: 合意された内容・結論
+
+
+            3. **アクションアイテム**: 次のステップ・タスク
+
+
+            4. **未解決課題**: 継続検討が必要な事項
+
+
+            5. **重要な発言**: キーとなる意見・提案
+
+
+            ### Step 4: 出力フォーマット
+
+
+            以下の構造でMarkdownを生成：
+
+
+            ```markdown
+
+
+            # 会話要約レポート
+
+
+            ## 概要
+
+
+            - 日時: [推定または記載があれば]
+
+
+            - 参加者: [識別できる話者]
+
+
+            - 目的: [推定される会話の目的]
+
+
+            ## エグゼクティブサマリー
+
+
+            [3-5文で全体の要約]
+
+
+            ## 主要議題
+
+
+            ### 議題1: [トピック名]
+
+
+            - **背景**: [なぜこの話題が出たか]
+
+
+            - **議論内容**: [主な意見・提案]
+
+
+            - **結論**: [合意点]
+
+
+            ## 決定事項
+
+
+            - [ ] 項目1
+
+
+            - [ ] 項目2
+
+
+            ## アクションアイテム
+
+
+            | 担当 | タスク | 期限 |
+
+            |------|--------|------|
+
+            | A | xxx | - |
+
+
+            ## 未解決課題
+
+
+            - 課題1: [詳細]
+
+
+            ## 議論の流れ（時系列）
+
+
+            1. [開始] ...
+
+            2. [展開] ...
+
+            3. [結論] ...
+
+
+            ## 重要な発言・引用
+
+
+            > 「重要な発言内容」 - 話者
+
+
+            ## 補足情報
+
+
+            [その他特記事項]
+
+
+            ```
+
+
+            ## 注意事項
+
+
+            - 元の文脈・意図を損なわないよう注意
+
+
+            - 専門用語・固有名詞は保持
+
+
+            - 曖昧な部分は[不明]と明記
+
+
+            - 推測が入る場合は[推定]と注記'
+        - id: bb051ac4-ee7b-4431-9ab3-2fec276b3261
+          role: user
+          text: '以下の会話・議事録を構造化して要約してください。
+
+
+            {{#sys.query#}}
+
+
+            {% if {{#1769609910330.text#}} is defined and {{#1769609910330.text#}}
+            %}
+
+
+            [抽出されたドキュメント内容]
+
+
+            {{#1769609910330.text#}}
+
+
+            {% endif %}'
+        selected: false
+        title: 要約LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1769612738576'
+      position:
+        x: 1580
+        y: 500
+      positionAbsolute:
+        x: 1580
+        y: 500
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    # ========== 回答ノード ==========
+    - data:
+        answer: '{{#1769800005000.text#}}{{#1769567159726.text#}}{{#1769800006000.text#}}{{#1769612738576.text#}}'
+        selected: false
+        title: 回答
+        type: answer
+        variables: []
+      height: 121
+      id: '1769567045133'
+      position:
+        x: 2500
+        y: 282
+      positionAbsolute:
+        x: 2500
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -50
+      y: 50
+      zoom: 0.8
+  rag_pipeline_variables: []
