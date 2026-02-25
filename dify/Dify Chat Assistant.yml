@@ -13,12 +13,20 @@ dependencies:
 - current_identifier: null
   type: marketplace
   value:
-    marketplace_plugin_unique_identifier: langgenius/anthropic:0.3.1@ce000ec906026c1e88e63df5d0299816358f6452691050abcab91324e3e1a77e
+    marketplace_plugin_unique_identifier: langgenius/anthropic:0.3.3@fbd410520ee962cbbb3a127dfa4855615d4db2b4be74872eb38de178d8f9f7ea
     version: null
 kind: app
 version: 0.5.0
 workflow:
-  conversation_variables: []
+  conversation_variables:
+  - description: ''
+    id: 0f66c848-b7b0-4ba8-a6c6-0d0d093d7546
+    name: conv_id
+    selector:
+    - conversation
+    - conv_id
+    value: []
+    value_type: array[string]
   environment_variables: []
   features:
     file_upload:
@@ -47,7 +55,7 @@ workflow:
         transfer_methods:
         - local_file
         - remote_url
-      number_limits: 5
+      number_limits: 3
     opening_statement: 'お手伝いできることはありますか？
 
       テキストでの質問のほか、画像やドキュメントのアップロードにも対応しています。'
@@ -70,7 +78,6 @@ workflow:
       voice: ''
   graph:
     edges:
-    # Start → 現在時刻取得
     - data:
         isInLoop: false
         sourceType: start
@@ -83,33 +90,6 @@ workflow:
       targetHandle: target
       type: custom
       zIndex: 0
-    # 現在時刻取得 → ドキュメントフィルタ
-    - data:
-        isInLoop: false
-        sourceType: code
-        targetType: code
-      id: 1769700000000-source-1769657823695-target
-      selected: false
-      source: '1769700000000'
-      sourceHandle: source
-      target: '1769657823695'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    # ドキュメントフィルタ → ドキュメント抽出
-    - data:
-        isInLoop: false
-        sourceType: code
-        targetType: document-extractor
-      id: 1769657823695-source-1769609910330-target
-      selected: false
-      source: '1769657823695'
-      sourceHandle: source
-      target: '1769609910330'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    # ドキュメント抽出 → モデル値取得
     - data:
         isInIteration: false
         isInLoop: false
@@ -123,7 +103,6 @@ workflow:
       targetHandle: target
       type: custom
       zIndex: 0
-    # モデル値取得 → IF/ELSE(docs)
     - data:
         isInIteration: false
         isInLoop: false
@@ -137,7 +116,6 @@ workflow:
       targetHandle: target
       type: custom
       zIndex: 0
-    # IF/ELSE(docs) True → モデル分岐IF1 (sonnet?)
     - data:
         isInLoop: false
         sourceType: if-else
@@ -150,7 +128,6 @@ workflow:
       targetHandle: target
       type: custom
       zIndex: 0
-    # IF/ELSE(docs) False → 要約LLM
     - data:
         isInIteration: false
         isInLoop: false
@@ -164,7 +141,6 @@ workflow:
       targetHandle: target
       type: custom
       zIndex: 0
-    # モデル分岐IF1 True (opus) → メインLLM-Opus
     - data:
         isInLoop: false
         sourceType: if-else
@@ -177,7 +153,6 @@ workflow:
       targetHandle: target
       type: custom
       zIndex: 0
-    # モデル分岐IF1 False → モデル分岐IF2 (sonnet?)
     - data:
         isInLoop: false
         sourceType: if-else
@@ -190,7 +165,6 @@ workflow:
       targetHandle: target
       type: custom
       zIndex: 0
-    # モデル分岐IF2 True (sonnet) → メインLLM-Sonnet
     - data:
         isInLoop: false
         sourceType: if-else
@@ -203,7 +177,6 @@ workflow:
       targetHandle: target
       type: custom
       zIndex: 0
-    # モデル分岐IF2 False (haiku) → メインLLM-Haiku
     - data:
         isInLoop: false
         sourceType: if-else
@@ -216,60 +189,126 @@ workflow:
       targetHandle: target
       type: custom
       zIndex: 0
-    # メインLLM-Sonnet → 回答
     - data:
+        isInIteration: false
         isInLoop: false
-        sourceType: llm
-        targetType: answer
-      id: 1769800005000-source-1769567045133-target
-      selected: false
-      source: '1769800005000'
+        sourceType: code
+        targetType: list-operator
+      id: 1769700000000-source-1770641219209-target
+      source: '1769700000000'
       sourceHandle: source
-      target: '1769567045133'
+      target: '1770641219209'
       targetHandle: target
       type: custom
       zIndex: 0
-    # メインLLM-Opus → 回答
     - data:
         isInLoop: false
+        sourceType: list-operator
+        targetType: document-extractor
+      id: 1770641219209-source-1769609910330-target
+      source: '1770641219209'
+      sourceHandle: source
+      target: '1769609910330'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
         sourceType: llm
-        targetType: answer
-      id: 1769567159726-source-1769567045133-target
-      selected: false
+        targetType: assigner
+      id: 1769567159726-source-1772045106346-target
       source: '1769567159726'
       sourceHandle: source
-      target: '1769567045133'
+      target: '1772045106346'
       targetHandle: target
       type: custom
       zIndex: 0
-    # メインLLM-Haiku → 回答
     - data:
+        isInIteration: false
         isInLoop: false
-        sourceType: llm
+        sourceType: assigner
         targetType: answer
-      id: 1769800006000-source-1769567045133-target
-      selected: false
-      source: '1769800006000'
+      id: 1772045106346-source-1769567045133-target
+      source: '1772045106346'
       sourceHandle: source
       target: '1769567045133'
       targetHandle: target
       type: custom
       zIndex: 0
-    # 要約LLM → 回答
     - data:
+        isInIteration: false
         isInLoop: false
         sourceType: llm
+        targetType: assigner
+      id: 1769800005000-source-1772045176685-target
+      source: '1769800005000'
+      sourceHandle: source
+      target: '1772045176685'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
         targetType: answer
-      id: 1769612738576-source-1769567045133-target
-      selected: false
+      id: 1772045176685-source-1769567045133-target
+      source: '1772045176685'
+      sourceHandle: source
+      target: '1769567045133'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: assigner
+      id: 1769800006000-source-1772045203967-target
+      source: '1769800006000'
+      sourceHandle: source
+      target: '1772045203967'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: answer
+      id: 1772045203967-source-1769567045133-target
+      source: '1772045203967'
+      sourceHandle: source
+      target: '1769567045133'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: assigner
+      id: 1769612738576-source-1772045231964-target
       source: '1769612738576'
+      sourceHandle: source
+      target: '1772045231964'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: answer
+      id: 1772045231964-source-1769567045133-target
+      source: '1772045231964'
       sourceHandle: source
       target: '1769567045133'
       targetHandle: target
       type: custom
       zIndex: 0
     nodes:
-    # ========== Start Node ==========
     - data:
         selected: false
         title: Start
@@ -285,7 +324,7 @@ workflow:
           type: text-input
           variable: mode
         - default: opus
-          hint: 'sonnet / opus / haiku'
+          hint: sonnet / opus / haiku
           label: model
           max_length: 48
           options: []
@@ -293,42 +332,32 @@ workflow:
           required: true
           type: text-input
           variable: model
-      height: 109
+      height: 135
       id: node-start
       position:
-        x: 80
-        y: 282
+        x: -259.7950728566673
+        y: 346.8854912992631
       positionAbsolute:
-        x: 80
-        y: 282
+        x: -259.7950728566673
+        y: 346.8854912992631
       selected: false
       type: custom
       width: 242
-    # ========== 現在時刻取得 ==========
     - data:
-        code: |
-          from datetime import datetime, timezone, timedelta
-
-          def main() -> dict:
-              """
-              現在時刻を取得する（日本標準時 JST）
-              """
-              jst = timezone(timedelta(hours=9))
-              now = datetime.now(jst)
-
-              return {
-                  "current_datetime": now.strftime("%Y年%m月%d日 %H:%M:%S"),
-                  "current_date": now.strftime("%Y年%m月%d日"),
-                  "current_time": now.strftime("%H:%M:%S"),
-                  "day_of_week": ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"][now.weekday()],
-                  "iso_format": now.isoformat()
-              }
+        code: "from datetime import datetime, timezone, timedelta\n\ndef main() ->\
+          \ dict:\n    \"\"\"\n    現在時刻を取得する（日本標準時 JST）\n    \"\"\"\n    jst = timezone(timedelta(hours=9))\n\
+          \    now = datetime.now(jst)\n\n    return {\n        \"current_datetime\"\
+          : now.strftime(\"%Y年%m月%d日 %H:%M:%S\"),\n        \"current_date\": now.strftime(\"\
+          %Y年%m月%d日\"),\n        \"current_time\": now.strftime(\"%H:%M:%S\"),\n \
+          \       \"day_of_week\": [\"月曜日\", \"火曜日\", \"水曜日\", \"木曜日\", \"金曜日\", \"\
+          土曜日\", \"日曜日\"][now.weekday()],\n        \"iso_format\": now.isoformat()\n\
+          \    }\n"
         code_language: python3
         outputs:
-          current_datetime:
+          current_date:
             children: null
             type: string
-          current_date:
+          current_datetime:
             children: null
             type: string
           current_time:
@@ -347,120 +376,44 @@ workflow:
       height: 52
       id: '1769700000000'
       position:
-        x: 380
-        y: 282
+        x: 40.204927143332725
+        y: 346.8854912992631
       positionAbsolute:
-        x: 380
-        y: 282
+        x: 40.204927143332725
+        y: 346.8854912992631
       selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
-    # ========== ドキュメントフィルタ ==========
-    - data:
-        code: |
-          def main(files: list) -> dict:
-              """
-              sys.filesからドキュメントファイルのみを抽出する。
-              画像ファイルは除外し、LLMのVision機能で直接処理される。
-              """
-              document_files = []
-              image_extensions = {'.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.svg', '.ico'}
-              image_mime_prefixes = ('image/',)
-
-              for file in files:
-                  # 方法1: Difyのtypeフィールドをチェック
-                  file_type = file.get('type', '')
-                  if file_type == 'image':
-                      continue
-
-                  # 方法2: mime_typeをチェック
-                  mime_type = file.get('mime_type', '') or ''
-                  if mime_type.startswith(image_mime_prefixes):
-                      continue
-
-                  # 方法3: 拡張子をチェック（フォールバック）
-                  ext = file.get('extension', '')
-                  if not ext:
-                      filename = file.get('filename', '') or file.get('name', '') or ''
-                      if '.' in filename:
-                          ext = '.' + filename.rsplit('.', 1)[-1].lower()
-                  if ext.lower().lstrip('.') in {e.lstrip('.') for e in image_extensions}:
-                      continue
-
-                  # 画像以外をドキュメントとして追加
-                  document_files.append(file)
-
-              return {
-                  "documents": document_files
-              }
-        code_language: python3
-        outputs:
-          documents:
-            children: null
-            type: array[object]
-        selected: false
-        title: ドキュメントフィルタ
-        type: code
-        variables:
-        - value_selector:
-          - sys
-          - files
-          value_type: array[file]
-          variable: files
-      height: 52
-      id: '1769657823695'
-      position:
-        x: 680
-        y: 282
-      positionAbsolute:
-        x: 680
-        y: 282
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 242
-    # ========== ドキュメント抽出 ==========
     - data:
         is_array_file: true
         selected: false
         title: ドキュメント抽出
         type: document-extractor
         variable_selector:
-        - '1769657823695'
-        - documents
+        - '1770641219209'
+        - result
       height: 104
       id: '1769609910330'
       position:
-        x: 980
-        y: 282
+        x: 640.2049271433327
+        y: 346.8854912992631
       positionAbsolute:
-        x: 980
-        y: 282
+        x: 640.2049271433327
+        y: 346.8854912992631
       selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
-    # ========== モデル値取得 (Codeノード) ==========
     - data:
-        code: |
-          def main(model_input: str) -> dict:
-              """
-              入力変数modelを文字列として取得する
-              フォールバック: 取得できない場合は 'opus' を使用
-              """
-              try:
-                  model = str(model_input).lower().strip() if model_input else 'opus'
-                  if model not in ['opus', 'sonnet', 'haiku']:
-                      model = 'opus'
-              except:
-                  model = 'opus'
-              return {
-                  "model_name": model
-              }
+        code: "def main(model_input: str) -> dict:\n    \"\"\"\n    入力変数modelを文字列として取得する\n\
+          \    フォールバック: 取得できない場合は 'opus' を使用\n    \"\"\"\n    try:\n        model\
+          \ = str(model_input).lower().strip() if model_input else 'opus'\n      \
+          \  if model not in ['opus', 'sonnet', 'haiku']:\n            model = 'opus'\n\
+          \    except:\n        model = 'opus'\n    return {\n        \"model_name\"\
+          : model\n    }\n"
         code_language: python3
         outputs:
           model_name:
@@ -478,17 +431,16 @@ workflow:
       height: 52
       id: '1769800000000'
       position:
-        x: 1280
-        y: 200
+        x: 943.6199530011886
+        y: 346.8854912992631
       positionAbsolute:
-        x: 1280
-        y: 200
+        x: 943.6199530011886
+        y: 346.8854912992631
       selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
-    # ========== IF/ELSE (docs empty?) ==========
     - data:
         cases:
         - case_id: 'true'
@@ -496,10 +448,10 @@ workflow:
           - comparison_operator: empty
             id: f647355d-f360-43b8-ba08-bd8383f00285
             value: ''
-            varType: array[object]
+            varType: array[file]
             variable_selector:
-            - '1769657823695'
-            - documents
+            - '1770641219209'
+            - result
           id: 'true'
           logical_operator: and
         selected: false
@@ -518,14 +470,13 @@ workflow:
       targetPosition: left
       type: custom
       width: 242
-    # ========== モデル分岐IF1 (opus?) ==========
     - data:
         cases:
         - case_id: 'true'
           conditions:
           - comparison_operator: contains
             id: model-check-opus
-            value: 'opus'
+            value: opus
             varType: string
             variable_selector:
             - '1769800000000'
@@ -548,14 +499,13 @@ workflow:
       targetPosition: left
       type: custom
       width: 242
-    # ========== モデル分岐IF2 (sonnet?) ==========
     - data:
         cases:
         - case_id: 'true'
           conditions:
           - comparison_operator: contains
             id: model-check-sonnet
-            value: 'sonnet'
+            value: sonnet
             varType: string
             variable_selector:
             - '1769800000000'
@@ -569,16 +519,15 @@ workflow:
       id: '1769800002000'
       position:
         x: 1880
-        y: 200
+        y: 295.41129806999845
       positionAbsolute:
         x: 1880
-        y: 200
+        y: 295.41129806999845
       selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
-    # ========== メインLLM-Sonnet ==========
     - data:
         context:
           enabled: false
@@ -590,14 +539,14 @@ workflow:
             assistant: ''
             user: ''
           window:
-            enabled: true
+            enabled: false
             size: 10
         model:
           completion_params:
             max_tokens: 4096
             temperature: 0.7
           mode: chat
-          name: claude-sonnet-4-20250514
+          name: claude-sonnet-4-5
           provider: langgenius/anthropic/anthropic
         prompt_template:
         - id: sonnet-system-prompt
@@ -657,20 +606,19 @@ workflow:
             - sys
             - files
           enabled: true
-      height: 148
+      height: 116
       id: '1769800005000'
       position:
-        x: 1880
-        y: 50
+        x: 2196.2402209480847
+        y: 295.41129806999845
       positionAbsolute:
-        x: 1880
-        y: 50
+        x: 2196.2402209480847
+        y: 295.41129806999845
       selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
-    # ========== メインLLM-Opus ==========
     - data:
         context:
           enabled: false
@@ -682,14 +630,14 @@ workflow:
             assistant: ''
             user: ''
           window:
-            enabled: true
+            enabled: false
             size: 10
         model:
           completion_params:
             max_tokens: 4096
             temperature: 0.7
           mode: chat
-          name: claude-opus-4-5-20251101
+          name: claude-opus-4-6
           provider: langgenius/anthropic/anthropic
         prompt_template:
         - id: opus-system-prompt
@@ -749,20 +697,19 @@ workflow:
             - sys
             - files
           enabled: true
-      height: 148
+      height: 116
       id: '1769567159726'
       position:
-        x: 2180
-        y: 150
+        x: 2196.2402209480847
+        y: 102.29435096500077
       positionAbsolute:
-        x: 2180
-        y: 150
+        x: 2196.2402209480847
+        y: 102.29435096500077
       selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
-    # ========== メインLLM-Haiku ==========
     - data:
         context:
           enabled: false
@@ -774,14 +721,14 @@ workflow:
             assistant: ''
             user: ''
           window:
-            enabled: true
+            enabled: false
             size: 10
         model:
           completion_params:
             max_tokens: 4096
             temperature: 0.7
           mode: chat
-          name: claude-3-5-haiku-20241022
+          name: claude-haiku-4-5-20251001
           provider: langgenius/anthropic/anthropic
         prompt_template:
         - id: haiku-system-prompt
@@ -841,20 +788,19 @@ workflow:
             - sys
             - files
           enabled: true
-      height: 148
+      height: 116
       id: '1769800006000'
       position:
-        x: 2180
-        y: 350
+        x: 2196.2402209480847
+        y: 518.4922923363803
       positionAbsolute:
-        x: 2180
-        y: 350
+        x: 2196.2402209480847
+        y: 518.4922923363803
       selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
-    # ========== 要約LLM (Opus固定) ==========
     - data:
         context:
           enabled: false
@@ -868,7 +814,7 @@ workflow:
             assistant: ''
             user: ''
           window:
-            enabled: true
+            enabled: false
             size: 10
         model:
           completion_params:
@@ -1082,46 +1028,196 @@ workflow:
 
 
             {% endif %}'
-        selected: false
+        selected: true
         title: 要約LLM
         type: llm
         vision:
           enabled: false
-      height: 88
+      height: 116
       id: '1769612738576'
       position:
-        x: 1580
-        y: 500
+        x: 2196.2402209480847
+        y: 730.6909744184626
       positionAbsolute:
-        x: 1580
-        y: 500
-      selected: false
+        x: 2196.2402209480847
+        y: 730.6909744184626
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
-    # ========== 回答ノード ==========
     - data:
         answer: '{{#1769800005000.text#}}{{#1769567159726.text#}}{{#1769800006000.text#}}{{#1769612738576.text#}}'
         selected: false
         title: 回答
         type: answer
         variables: []
-      height: 121
+      height: 158
       id: '1769567045133'
       position:
-        x: 2500
-        y: 282
+        x: 3204.078337983111
+        y: 432.333833877259
       positionAbsolute:
-        x: 2500
-        y: 282
+        x: 3204.078337983111
+        y: 432.333833877259
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        extract_by:
+          enabled: false
+          serial: '1'
+        filter_by:
+          conditions:
+          - comparison_operator: in
+            key: type
+            value:
+            - document
+          enabled: true
+        item_var_type: file
+        limit:
+          enabled: false
+          size: 10
+        order_by:
+          enabled: false
+          key: ''
+          value: asc
+        selected: false
+        title: リスト処理
+        type: list-operator
+        var_type: array[file]
+        variable:
+        - sys
+        - files
+      height: 92
+      id: '1770641219209'
+      position:
+        x: 342.2049271433327
+        y: 346.8854912992631
+      positionAbsolute:
+        x: 342.2049271433327
+        y: 346.8854912992631
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: variable
+          operation: append
+          value:
+          - '1769567159726'
+          - text
+          variable_selector:
+          - conversation
+          - conv_id
+          write_mode: over-write
+        selected: false
+        title: 変数代入
+        type: assigner
+        version: '2'
+      height: 84
+      id: '1772045106346'
+      position:
+        x: 2550.790179390062
+        y: 102.29435096500077
+      positionAbsolute:
+        x: 2550.790179390062
+        y: 102.29435096500077
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: variable
+          operation: append
+          value:
+          - '1769800005000'
+          - text
+          variable_selector:
+          - conversation
+          - conv_id
+          write_mode: over-write
+        selected: false
+        title: 変数代入 2
+        type: assigner
+        version: '2'
+      height: 84
+      id: '1772045176685'
+      position:
+        x: 2550.790179390062
+        y: 295.41129806999845
+      positionAbsolute:
+        x: 2550.790179390062
+        y: 295.41129806999845
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: variable
+          operation: append
+          value:
+          - '1769800006000'
+          - text
+          variable_selector:
+          - conversation
+          - conv_id
+          write_mode: over-write
+        selected: false
+        title: 変数代入 3
+        type: assigner
+        version: '2'
+      height: 84
+      id: '1772045203967'
+      position:
+        x: 2550.790179390062
+        y: 518.4922923363803
+      positionAbsolute:
+        x: 2550.790179390062
+        y: 518.4922923363803
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: variable
+          operation: append
+          value:
+          - '1769612738576'
+          - text
+          variable_selector:
+          - conversation
+          - conv_id
+          write_mode: over-write
+        selected: false
+        title: 変数代入 4
+        type: assigner
+        version: '2'
+      height: 84
+      id: '1772045231964'
+      position:
+        x: 2550.790179390062
+        y: 730.6909744184626
+      positionAbsolute:
+        x: 2550.790179390062
+        y: 730.6909744184626
       selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
     viewport:
-      x: -50
-      y: 50
-      zoom: 0.8
+      x: -925.1812290563525
+      y: 140.65703518415035
+      zoom: 0.5196354818100093
   rag_pipeline_variables: []
