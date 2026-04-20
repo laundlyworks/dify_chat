@@ -593,7 +593,17 @@ workflow:
             '
         - id: sonnet-user-prompt
           role: user
-          text: '{{#sys.query#}}
+          text: '## これまでの応答履歴（会話変数）
+
+
+            {{#conversation.conv_id#}}
+
+
+            ## 現在のユーザー質問
+
+
+            {{#sys.query#}}
+
 
             {{#1769609910330.text#}}'
         selected: false
@@ -684,7 +694,17 @@ workflow:
             '
         - id: opus-user-prompt
           role: user
-          text: '{{#sys.query#}}
+          text: '## これまでの応答履歴（会話変数）
+
+
+            {{#conversation.conv_id#}}
+
+
+            ## 現在のユーザー質問
+
+
+            {{#sys.query#}}
+
 
             {{#1769609910330.text#}}'
         selected: false
@@ -775,7 +795,17 @@ workflow:
             '
         - id: haiku-user-prompt
           role: user
-          text: '{{#sys.query#}}
+          text: '## これまでの応答履歴（会話変数）
+
+
+            {{#conversation.conv_id#}}
+
+
+            ## 現在のユーザー質問
+
+
+            {{#sys.query#}}
+
 
             {{#1769609910330.text#}}'
         selected: false

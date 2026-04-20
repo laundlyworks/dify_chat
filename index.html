@@ -105,6 +105,12 @@ body {
   padding: 12px;
 }
 
+.sidebar-header-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
 .new-chat-btn {
   width: 100%;
   padding: 10px 16px;
@@ -116,10 +122,44 @@ body {
   font-size: 14px;
   transition: background var(--transition);
   text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .new-chat-btn:hover {
   background: var(--bg-hover);
+}
+
+.new-scope-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 16px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.new-scope-btn:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.new-scope-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--border);
 }
 
 .conversation-list {
@@ -166,6 +206,51 @@ body {
   display: inline;
 }
 
+.conv-group {
+  margin-bottom: 4px;
+}
+
+.conv-group-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition);
+}
+
+.conv-group-header:hover {
+  background: var(--bg-hover);
+}
+
+.conv-group-caret {
+  display: inline-block;
+  transition: transform var(--transition);
+  font-size: 10px;
+}
+
+.conv-group.collapsed .conv-group-caret {
+  transform: rotate(-90deg);
+}
+
+.conv-group-body {
+  overflow: hidden;
+  max-height: 2000px;
+  transition: max-height var(--transition);
+}
+
+.conv-group.collapsed .conv-group-body {
+  max-height: 0;
+}
+
 .sidebar-footer {
   padding: 12px;
   border-top: 1px solid var(--border);
@@ -182,6 +267,9 @@ body {
   font-size: 14px;
   text-align: left;
   transition: background var(--transition), color var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .settings-btn {
@@ -230,7 +318,8 @@ body {
    Header Controls
    ============================================================================ */
 
-.sidebar-toggle {
+.sidebar-toggle,
+.sidebar-reopen {
   background: none;
   border: none;
   color: var(--text-primary);
@@ -241,8 +330,13 @@ body {
   transition: background var(--transition);
 }
 
-.sidebar-toggle:hover {
+.sidebar-toggle:hover,
+.sidebar-reopen:hover {
   background: var(--bg-hover);
+}
+
+.sidebar-reopen[hidden] {
+  display: none !important;
 }
 
 .mode-select-header {
@@ -537,6 +631,13 @@ body {
   border-color: var(--accent);
 }
 
+.message-time {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
 .message-actions {
   margin-top: 8px;
   padding-top: 8px;
@@ -558,6 +659,97 @@ body {
 
 .download-btn:hover {
   background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.continue-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.continue-btn:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* ============================================================================
+   Prompt Suggestions
+   ============================================================================ */
+
+.prompt-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 20px;
+  padding: 0 16px;
+}
+
+.prompt-suggestion-btn {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.prompt-suggestion-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+}
+
+.prompt-suggestions--inline {
+  justify-content: flex-start;
+  margin: 0 0 8px 0;
+  padding: 0 16px;
+}
+
+.prompt-suggestions.hidden {
+  display: none;
+}
+
+.usage-guide {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.usage-guide h3 {
+  margin: 16px 0 8px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.usage-guide ul {
+  margin: 0 0 8px 20px;
+  padding: 0;
+}
+
+.usage-guide li {
+  margin-bottom: 4px;
+}
+
+.usage-guide kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
   color: var(--text-primary);
 }
 
@@ -1024,28 +1216,48 @@ body {
   <!-- Sidebar -->
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-header">
-      <button id="new-chat-btn" class="new-chat-btn">+ 新しいチャット</button>
+      <div class="sidebar-header-top">
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="サイドバー切替" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+      <button id="new-chat-btn" class="new-chat-btn" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>新しいチャット</span>
+      </button>
+      <button id="new-scope-btn" class="new-scope-btn" title="続きを出力 (Ctrl+Shift+Enter / Cmd+Shift+Enter)" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>
+        <span>新しいスコープで開く</span>
+      </button>
     </div>
     <nav id="conversation-list" class="conversation-list"></nav>
     <div class="sidebar-footer">
-      <button id="settings-btn" class="settings-btn">⚙ 設定</button>
-      <button id="version-btn" class="version-btn" title="バージョン情報"></button>
+      <button id="usage-btn" class="settings-btn" type="button">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>使用方法</span>
+      </button>
+      <button id="settings-btn" class="settings-btn" type="button">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>設定</span>
+      </button>
+      <button id="version-btn" class="version-btn" title="バージョン情報" type="button"></button>
     </div>
   </aside>
 
   <!-- Main -->
   <main class="main">
     <header class="header">
-      <button id="sidebar-toggle" class="sidebar-toggle" aria-label="サイドバー切替">☰</button>
+      <button id="sidebar-reopen" class="sidebar-reopen" aria-label="サイドバーを開く" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
       <span class="header-title">Dify Chat</span>
       <select id="mode-select" class="mode-select-header" aria-label="モード選択">
         <option value="chat">💬 通常チャット</option>
         <option value="summary">📋 会話要約</option>
       </select>
       <select id="model-select" class="mode-select-header" aria-label="モデル選択">
-        <option value="sonnet">Sonnet</option>
         <option value="opus">Opus</option>
-        <option value="haiku">Haiku</option>
+        <option value="sonnet">Sonnet (コーディング)</option>
       </select>
       <div class="header-spacer"></div>
       <button id="theme-toggle" class="theme-toggle" title="テーマ切替" aria-label="テーマ切替">
@@ -1056,19 +1268,27 @@ body {
 
     <div id="welcome" class="welcome">
       <h1>お手伝いできることはありますか？</h1>
+      <div id="welcome-prompt-suggestions" class="prompt-suggestions hidden"></div>
     </div>
 
     <div id="messages" class="messages"></div>
 
     <div id="attachments-preview" class="attachments-preview hidden"></div>
+    <div id="prompt-suggestions" class="prompt-suggestions prompt-suggestions--inline hidden"></div>
 
     <div id="input-area" class="input-area">
       <div class="drop-overlay">ファイルをここにドロップ</div>
       <div class="input-wrapper">
-        <button id="attach-btn" class="input-btn" title="ファイル添付" aria-label="ファイル添付">+</button>
+        <button id="attach-btn" class="input-btn" title="ファイル添付" aria-label="ファイル添付" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        </button>
         <textarea id="user-input" class="user-input" placeholder="質問してみましょう" rows="1" aria-label="メッセージ入力"></textarea>
-        <button id="folder-btn" class="input-btn" title="フォルダを読み込み" aria-label="フォルダ読み込み">📁</button>
-        <button id="send-btn" class="input-btn send-btn" title="送信" aria-label="送信" disabled>➤</button>
+        <button id="folder-btn" class="input-btn" title="フォルダを読み込み" aria-label="フォルダ読み込み" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button id="send-btn" class="input-btn send-btn" title="送信" aria-label="送信" type="button" disabled>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
       </div>
       <input type="file" id="file-input" multiple hidden>
       <input type="file" id="folder-input" webkitdirectory multiple hidden>
@@ -1107,6 +1327,52 @@ body {
     </div>
   </div>
 
+  <!-- Usage Guide Modal -->
+  <div id="usage-modal" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content modal-content--wide">
+      <h2>使用方法</h2>
+      <div class="usage-guide">
+        <h3>基本操作</h3>
+        <ul>
+          <li>入力欄にメッセージを入力し <kbd>Enter</kbd> で送信（<kbd>Shift+Enter</kbd> で改行）</li>
+          <li>サイドバー上部の「+ 新しいチャット」で新規会話を開始</li>
+          <li>「↳ 新しいスコープで開く」または <kbd>Ctrl/Cmd+Shift+Enter</kbd> で「continue」を送信し出力継続</li>
+        </ul>
+
+        <h3>ファイル添付</h3>
+        <ul>
+          <li>入力欄左端の「+」からファイル選択、またはドラッグ＆ドロップで添付</li>
+          <li>クリップボード画像貼り付けに対応（テキスト貼付を優先）</li>
+          <li>PDFは Document Extractor、画像は LLM Vision で処理</li>
+          <li>添付時は入力欄上に文脈に応じたプロンプト候補を表示</li>
+        </ul>
+
+        <h3>モード</h3>
+        <ul>
+          <li>💬 通常チャット: 汎用AIアシスタント</li>
+          <li>📋 会話要約: 議事録/対話の構造化要約（Opus固定）</li>
+        </ul>
+
+        <h3>出力の扱い</h3>
+        <ul>
+          <li>コードブロック右上の「Copy」ボタンでクリップボードにコピー</li>
+          <li>アシスタント応答下の「⬇」でMarkdownファイルダウンロード</li>
+          <li>応答内のファイル見出しから各ファイルを個別にダウンロード可能</li>
+        </ul>
+
+        <h3>設定</h3>
+        <ul>
+          <li>サイドバー左下の「⚙ 設定」でDify API URL / API Keyを登録</li>
+          <li>会話は最新50件までLocalStorageに保存</li>
+        </ul>
+      </div>
+      <div class="modal-actions">
+        <button id="usage-close" class="btn-secondary" type="button">閉じる</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js"></script>
   <script>
@@ -1126,7 +1392,7 @@ body {
 
   /** @type {Object} アプリケーション設定 */
   const CONFIG = Object.freeze({
-    VERSION: '2.0.0',
+    VERSION: '2.5.0',
 
     // LocalStorage keys
     STORAGE_KEYS: {
@@ -1155,6 +1421,9 @@ body {
       TITLE_MAX_LENGTH: 30,
     },
 
+    // Conversation storage limits
+    MAX_CONVERSATIONS: 50,
+
     // Highlight.js themes
     HLJS: {
       DARK: 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css',
@@ -1165,14 +1434,120 @@ body {
   /** @type {Array} バージョン履歴データ */
   const VERSION_HISTORY = [
     {
-      version: 'v2.0.0',
-      date: '2026-02-08',
+      version: 'v2.5.0',
+      date: '2026-04-17',
       current: true,
       changes: [
-        'OSS公開対応: 機密情報の除去、README・.gitignore整備',
-        'コードブロックのクリックでクリップボードコピー機能を追加',
-        'バージョンボタンのラベルをCONFIG.VERSIONと自動連動',
-        'Dify側: 会話履歴の保存形式をLLMメモリから会話変数に変更',
+        'ダウンロードファイル名をコンテンツ先頭の見出しから自動取得',
+        'PDFダウンロードボタンを追加（ブラウザ印刷機能経由）',
+        'スレッド全体をMarkdownとしてエクスポートするボタンを追加',
+      ],
+    },
+    {
+      version: 'v2.4.1',
+      date: '2026-04-06',
+      changes: [
+        'モデル選択をOpus / Sonnet（コーディング）の2つに統一',
+        'アプリ内アイコンを絵文字からSVGアイコンに統一',
+        'サイドバーの会話項目クリックで会話内容領域へ自動スクロール',
+      ],
+    },
+    {
+      version: 'v2.4.0',
+      date: '2026-04-03',
+      changes: [
+        'ファイル添付時にファイル種別に応じたプロンプト候補を表示',
+        'PDF/画像/テキスト/フォルダごとに最適なサジェスションを生成',
+        '使用方法モーダルを追加（サイドバー下部「使用方法」から表示）',
+      ],
+    },
+    {
+      version: 'v2.3.0',
+      date: '2026-04-02',
+      changes: [
+        'エラーハンドリング強化: HTTPステータスごとに原因メッセージを追記',
+        'エラー発生時にトースト通知を表示',
+        'モデル選択肢からHaikuを削除（Opus統一の布石）',
+      ],
+    },
+    {
+      version: 'v2.2.2',
+      date: '2026-03-13',
+      changes: [
+        'メッセージに出力日時（JST）を表示',
+      ],
+    },
+    {
+      version: 'v2.2.1',
+      date: '2026-03-12',
+      changes: [
+        'PDF複数枚アップロード時のエラーを解消（dataURL→Blob をfetchで処理）',
+        '並列アップロードに切替え、失敗時はトーストで通知',
+      ],
+    },
+    {
+      version: 'v2.2.0',
+      date: '2026-03-06',
+      changes: [
+        'サイドバーtoggleボタンをサイドバー内ヘッダーへ移動',
+        '常時アクセス用の「サイドバーを開く」ボタンをメインヘッダーに配置',
+        '会話項目を作成日時でグループ化し、折りたたみ可能に（今日/昨日/今週/今月/過去）',
+      ],
+    },
+    {
+      version: 'v2.1.0',
+      date: '2026-03-04',
+      changes: [
+        'placeholder表示中のフォーカス誘導を追加（welcome領域クリックで入力へ）',
+        '送信完了後にtextareaへフォーカス自動復帰',
+        '各モーダル（設定/バージョン/使用方法/オーバーレイ）を閉じた後もフォーカス復帰',
+        '初期化時: APIキー未設定ならAPIキー欄へフォーカス',
+      ],
+    },
+    {
+      version: 'v2.0.0',
+      date: '2026-03-02',
+      changes: [
+        'ストリーミング中のDOM更新を requestAnimationFrame でデバウンス化',
+        'ストリーミング中の saveConversations を最終イベント時のみに削減',
+        'コードブロックのコピーボタン追加をストリーム完了時のみに変更',
+        '会話データの保存上限を50件に制限（LocalStorage肥大化防止）',
+      ],
+    },
+    {
+      version: 'v1.9.0',
+      date: '2026-03-02',
+      changes: [
+        'クリップボード貼り付け時のテキスト判定を改善',
+        'PowerPoint等からのコピーで画像として扱われる問題を修正',
+        'テキストデータがあれば画像より優先してテキスト貼付けを実行',
+      ],
+    },
+    {
+      version: 'v1.8.0',
+      date: '2026-02-26',
+      changes: [
+        'Difyワークフロー: 3つのチャットLLMプロンプトに conversation.conv_id を注入',
+        '会話履歴をLLMメモリから会話変数（Conversation Variables）経由に移行',
+      ],
+    },
+    {
+      version: 'v1.7.0',
+      date: '2026-02-13',
+      changes: [
+        'サイドバー上部に「新しいスコープで開く」ボタンを追加',
+        'ボタンクリックで「continue」プロンプトを自動送信',
+        '追加出力のショートカット Ctrl+Shift+Enter / Cmd+Shift+Enter',
+      ],
+    },
+    {
+      version: 'v1.6.0',
+      date: '2026-02-05',
+      changes: [
+        '「続きを出力」ボタンを応答完了時に表示',
+        '会話要約モード時にプロンプト候補ボタンを表示',
+        'Markdownダウンロード名の日時をJST YYYYMMDD-HHMMSS 形式に変更',
+        'プロンプト候補クリックで入力欄に自動挿入',
       ],
     },
     {
@@ -1412,7 +1787,10 @@ body {
    * @returns {string}
    */
   function getTimestamp() {
-    return new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+    const now = new Date();
+    const jst = new Date(now.getTime() + (9 * 60 - now.getTimezoneOffset()) * 60000);
+    const p = (n) => String(n).padStart(2, '0');
+    return `${jst.getUTCFullYear()}${p(jst.getUTCMonth() + 1)}${p(jst.getUTCDate())}-${p(jst.getUTCHours())}${p(jst.getUTCMinutes())}${p(jst.getUTCSeconds())}`;
   }
 
   // ============================================================================
@@ -1421,6 +1799,11 @@ body {
 
   const elements = {
     welcome: $('#welcome'),
+    promptSuggestions: $('#prompt-suggestions'),
+    welcomePromptSuggestions: $('#welcome-prompt-suggestions'),
+    usageBtn: $('#usage-btn'),
+    usageModal: $('#usage-modal'),
+    usageClose: $('#usage-close'),
     messages: $('#messages'),
     userInput: $('#user-input'),
     sendBtn: $('#send-btn'),
@@ -1430,6 +1813,7 @@ body {
     folderInput: $('#folder-input'),
     attachmentsPreview: $('#attachments-preview'),
     newChatBtn: $('#new-chat-btn'),
+    newScopeBtn: $('#new-scope-btn'),
     conversationList: $('#conversation-list'),
     settingsBtn: $('#settings-btn'),
     settingsModal: $('#settings-modal'),
@@ -1438,6 +1822,7 @@ body {
     settingsSave: $('#settings-save'),
     settingsCancel: $('#settings-cancel'),
     sidebarToggle: $('#sidebar-toggle'),
+    sidebarReopen: $('#sidebar-reopen'),
     sidebar: $('#sidebar'),
     themeToggle: $('#theme-toggle'),
     versionBtn: $('#version-btn'),
@@ -1464,6 +1849,7 @@ body {
     pendingFiles: [],
     folderContext: null,
     isComposing: false,
+    collapsedConvGroups: new Set(),
   };
 
   // ============================================================================
@@ -1642,7 +2028,11 @@ body {
    * 会話一覧を読み込み
    */
   function loadConversations() {
-    state.conversations = getStorage(CONFIG.STORAGE_KEYS.CONVERSATIONS, []);
+    const loaded = getStorage(CONFIG.STORAGE_KEYS.CONVERSATIONS, []);
+    if (loaded.length > CONFIG.MAX_CONVERSATIONS) {
+      loaded.length = CONFIG.MAX_CONVERSATIONS;
+    }
+    state.conversations = loaded;
   }
 
   /**
@@ -1658,6 +2048,9 @@ body {
       createdAt: Date.now(),
     };
     state.conversations.unshift(conv);
+    if (state.conversations.length > CONFIG.MAX_CONVERSATIONS) {
+      state.conversations.length = CONFIG.MAX_CONVERSATIONS;
+    }
     saveConversations();
     return 0;
   }
@@ -1668,28 +2061,88 @@ body {
   function renderConversationList() {
     elements.conversationList.innerHTML = '';
 
+    const groups = new Map();
     state.conversations.forEach((conv, i) => {
-      const div = document.createElement('div');
-      div.className = 'conv-item' + (i === state.currentConvIndex ? ' active' : '');
-
-      const titleSpan = document.createElement('span');
-      titleSpan.textContent = conv.title;
-      titleSpan.style.cssText = 'overflow: hidden; text-overflow: ellipsis;';
-      div.appendChild(titleSpan);
-
-      const delBtn = document.createElement('button');
-      delBtn.className = 'conv-delete';
-      delBtn.textContent = '✕';
-      delBtn.setAttribute('aria-label', '会話を削除');
-      delBtn.onclick = (e) => {
-        e.stopPropagation();
-        deleteConversation(i);
-      };
-      div.appendChild(delBtn);
-
-      div.onclick = () => switchConversation(i);
-      elements.conversationList.appendChild(div);
+      const key = getConversationGroupKey(conv.createdAt);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push({ conv, index: i });
     });
+
+    const collapsedGroups = state.collapsedConvGroups || new Set();
+
+    for (const [label, entries] of groups) {
+      const group = document.createElement('div');
+      group.className = 'conv-group' + (collapsedGroups.has(label) ? ' collapsed' : '');
+
+      const header = document.createElement('div');
+      header.className = 'conv-group-header';
+      const caret = document.createElement('span');
+      caret.className = 'conv-group-caret';
+      caret.textContent = '▾';
+      const title = document.createElement('span');
+      title.textContent = `${label} (${entries.length})`;
+      header.appendChild(caret);
+      header.appendChild(title);
+      header.onclick = () => {
+        if (collapsedGroups.has(label)) {
+          collapsedGroups.delete(label);
+        } else {
+          collapsedGroups.add(label);
+        }
+        state.collapsedConvGroups = collapsedGroups;
+        group.classList.toggle('collapsed');
+      };
+      group.appendChild(header);
+
+      const body = document.createElement('div');
+      body.className = 'conv-group-body';
+      entries.forEach(({ conv, index }) => {
+        const div = document.createElement('div');
+        div.className = 'conv-item' + (index === state.currentConvIndex ? ' active' : '');
+
+        const titleSpan = document.createElement('span');
+        titleSpan.textContent = conv.title;
+        titleSpan.style.cssText = 'overflow: hidden; text-overflow: ellipsis;';
+        div.appendChild(titleSpan);
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'conv-delete';
+        delBtn.textContent = '✕';
+        delBtn.setAttribute('aria-label', '会話を削除');
+        delBtn.onclick = (e) => {
+          e.stopPropagation();
+          deleteConversation(index);
+        };
+        div.appendChild(delBtn);
+
+        div.onclick = () => switchConversation(index);
+        body.appendChild(div);
+      });
+      group.appendChild(body);
+
+      elements.conversationList.appendChild(group);
+    }
+  }
+
+  /**
+   * 会話作成日時から所属グループ名を導出（今日 / 昨日 / 今週 / 今月 / 過去）
+   * @param {number} createdAt - 作成日時のタイムスタンプ
+   * @returns {string}
+   */
+  function getConversationGroupKey(createdAt) {
+    if (!createdAt) return '過去';
+    const now = new Date();
+    const d = new Date(createdAt);
+    const startOfDay = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const today = startOfDay(now);
+    const convDay = startOfDay(d);
+    const dayMs = 86400000;
+    const diffDays = Math.floor((today - convDay) / dayMs);
+    if (diffDays <= 0) return '今日';
+    if (diffDays === 1) return '昨日';
+    if (diffDays < 7) return '今週';
+    if (diffDays < 30) return '今月';
+    return '過去';
   }
 
   /**
@@ -1707,6 +2160,7 @@ body {
       state.currentConvIndex--;
     }
     renderConversationList();
+    updateSendButton();
   }
 
   /**
@@ -1717,6 +2171,10 @@ body {
     state.currentConvIndex = index;
     renderConversationList();
     renderMessages();
+    updateSendButton();
+    // 会話コンテンツ領域へ視線を誘導（サイドバーから会話内容へのジャンプ）
+    elements.messages.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    elements.userInput.focus();
   }
 
   /**
@@ -1726,6 +2184,7 @@ body {
     elements.welcome.classList.remove('hidden');
     elements.messages.classList.remove('active');
     elements.messages.innerHTML = ''; // 前の会話のメッセージをクリア
+    renderPromptSuggestions();
   }
 
   /**
@@ -1734,6 +2193,7 @@ body {
   function hideWelcome() {
     elements.welcome.classList.add('hidden');
     elements.messages.classList.add('active');
+    renderPromptSuggestions();
   }
 
   /**
@@ -1746,6 +2206,90 @@ body {
         ? '会話・議事録を要約します'
         : 'お手伝いできることはありますか？';
     }
+    renderPromptSuggestions();
+  }
+
+  /**
+   * プロンプト候補ボタンを描画
+   */
+  function renderPromptSuggestions() {
+    const welcomeBox = elements.welcomePromptSuggestions;
+    const inlineBox = elements.promptSuggestions;
+    if (!welcomeBox || !inlineBox) return;
+
+    const suggestions = buildPromptSuggestions();
+    const hasFilesOrFolder = state.pendingFiles.length > 0 || !!state.folderContext;
+    const welcomeVisible = !elements.welcome.classList.contains('hidden');
+
+    // ウェルカム表示中 かつ 添付なし のときだけ中央に表示。それ以外は入力欄直上に表示
+    const target = (welcomeVisible && !hasFilesOrFolder) ? welcomeBox : inlineBox;
+    const other = target === welcomeBox ? inlineBox : welcomeBox;
+
+    other.innerHTML = '';
+    other.classList.add('hidden');
+    target.innerHTML = '';
+
+    if (suggestions.length === 0) {
+      target.classList.add('hidden');
+      return;
+    }
+
+    suggestions.forEach((text) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'prompt-suggestion-btn';
+      btn.textContent = text;
+      btn.addEventListener('click', () => {
+        elements.userInput.value = text;
+        elements.userInput.focus();
+        autoResizeInput();
+        updateSendButton();
+      });
+      target.appendChild(btn);
+    });
+    target.classList.remove('hidden');
+  }
+
+  /**
+   * 現在のモード・添付状況に応じたプロンプト候補を構築
+   * @returns {string[]}
+   */
+  function buildPromptSuggestions() {
+    if (state.currentMode === 'summary') {
+      return [
+        '会話要約を実行せよ',
+        '議事録を構造化して要約せよ',
+        '重要なポイントを箇条書きで抽出せよ',
+        '決定事項とToDoを抽出せよ',
+      ];
+    }
+
+    // 通常チャットモード: ファイル添付時のみ候補を表示
+    const cats = new Set(state.pendingFiles.map((f) => f.fileCategory));
+    const hasFolder = !!state.folderContext;
+    const out = [];
+
+    if (cats.has('pdf') || cats.has('document')) {
+      out.push('PDFの内容を要約してください');
+      out.push('重要なポイントを箇条書きで抽出してください');
+      out.push('このドキュメントの構造を整理してください');
+    }
+    if (cats.has('image')) {
+      out.push('画像の内容を説明してください');
+      out.push('画像内のテキストを文字起こししてください');
+      out.push('画像から読み取れる情報を構造化してください');
+    }
+    if (cats.has('text')) {
+      out.push('このテキストを要約してください');
+      out.push('このコード/文書のレビューをしてください');
+    }
+    if (hasFolder) {
+      out.push('このディレクトリ構造を要約してください');
+      out.push('主要ファイルの役割を説明してください');
+    }
+
+    // 重複除去（すでにユニークだが防御的に）
+    return Array.from(new Set(out));
   }
 
   /**
@@ -1775,7 +2319,7 @@ body {
     elements.messages.innerHTML = '';
 
     const conv = state.conversations[state.currentConvIndex];
-    conv.messages.forEach((msg) => appendMessageEl(msg.role, msg.content));
+    conv.messages.forEach((msg) => appendMessageEl(msg.role, msg.content, msg.timestamp));
     scrollToBottom();
   }
 
@@ -1785,7 +2329,7 @@ body {
    * @param {string} content - 内容
    * @returns {HTMLElement}
    */
-  function appendMessageEl(role, content) {
+  function appendMessageEl(role, content, timestamp) {
     const div = document.createElement('div');
     div.className = `message ${role}`;
 
@@ -1798,6 +2342,14 @@ body {
     contentDiv.innerHTML = renderMarkdown(content);
     addCodeCopyButtons(contentDiv);
 
+    if (timestamp) {
+      const timeEl = document.createElement('div');
+      timeEl.className = 'message-time';
+      timeEl.textContent = formatJSTDateTime(timestamp);
+      timeEl.dataset.timestamp = String(timestamp);
+      contentDiv.appendChild(timeEl);
+    }
+
     div.appendChild(avatar);
     div.appendChild(contentDiv);
 
@@ -1807,6 +2359,18 @@ body {
 
     elements.messages.appendChild(div);
     return contentDiv;
+  }
+
+  /**
+   * タイムスタンプを JST の YYYY-MM-DD HH:MM 形式に整形
+   * @param {number} ms - エポック ms
+   * @returns {string}
+   */
+  function formatJSTDateTime(ms) {
+    const d = new Date(ms);
+    const jst = new Date(d.getTime() + (9 * 60 - d.getTimezoneOffset()) * 60000);
+    const p = (n) => String(n).padStart(2, '0');
+    return `${jst.getUTCFullYear()}-${p(jst.getUTCMonth() + 1)}-${p(jst.getUTCDate())} ${p(jst.getUTCHours())}:${p(jst.getUTCMinutes())}`;
   }
 
   /**
@@ -1823,11 +2387,36 @@ body {
 
     const dlBtn = document.createElement('button');
     dlBtn.className = 'download-btn';
-    dlBtn.textContent = '⬇';
-    dlBtn.title = 'Markdownファイルとしてダウンロード';
+    dlBtn.type = 'button';
+    dlBtn.textContent = '⬇ MD';
+    dlBtn.title = 'Markdownファイルとしてダウンロード（見出しから自動ファイル名）';
     dlBtn.addEventListener('click', () => downloadMarkdown(content));
 
+    const pdfBtn = document.createElement('button');
+    pdfBtn.className = 'download-btn';
+    pdfBtn.type = 'button';
+    pdfBtn.textContent = '⬇ PDF';
+    pdfBtn.title = 'PDFとしてダウンロード（ブラウザ印刷機能を使用）';
+    pdfBtn.addEventListener('click', () => printMessageAsPdf(content));
+
+    const exportBtn = document.createElement('button');
+    exportBtn.className = 'download-btn';
+    exportBtn.type = 'button';
+    exportBtn.textContent = '⬇ スレッド';
+    exportBtn.title = 'スレッド全体をMarkdownとしてエクスポート';
+    exportBtn.addEventListener('click', exportThreadAsMarkdown);
+
+    const continueBtn = document.createElement('button');
+    continueBtn.className = 'continue-btn';
+    continueBtn.type = 'button';
+    continueBtn.textContent = '続きを出力';
+    continueBtn.title = '続きを出力 (Ctrl+Shift+Enter / Cmd+Shift+Enter)';
+    continueBtn.addEventListener('click', sendContinue);
+
     actionsDiv.appendChild(dlBtn);
+    actionsDiv.appendChild(pdfBtn);
+    actionsDiv.appendChild(exportBtn);
+    actionsDiv.appendChild(continueBtn);
     contentDiv.appendChild(actionsDiv);
   }
 
@@ -1879,7 +2468,84 @@ body {
    * @param {string} content - 内容
    */
   function downloadMarkdown(content) {
-    downloadFile(`response-${getTimestamp()}.md`, content, 'text/markdown;charset=utf-8');
+    const base = extractFilenameFromContent(content);
+    downloadFile(`${base}.md`, content, 'text/markdown;charset=utf-8');
+  }
+
+  /**
+   * コンテンツ先頭の見出しを解析してファイル名ベースを導出
+   * 見出しがなければタイムスタンプを返す
+   * @param {string} content
+   * @returns {string}
+   */
+  function extractFilenameFromContent(content) {
+    if (!content) return `response-${getTimestamp()}`;
+    const lines = content.split('\n');
+    for (const line of lines) {
+      const m = line.match(/^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$/);
+      if (m && m[1].trim()) {
+        const sanitized = m[1]
+          .replace(/[\\/:*?"<>|]/g, '')
+          .replace(/\s+/g, '_')
+          .slice(0, 80)
+          .trim();
+        if (sanitized) return sanitized;
+      }
+    }
+    return `response-${getTimestamp()}`;
+  }
+
+  /**
+   * メッセージ内容をPDF（ブラウザ印刷）として出力
+   * @param {string} content - Markdown文字列
+   */
+  function printMessageAsPdf(content) {
+    const html = renderMarkdown(content);
+    const title = extractFilenameFromContent(content);
+    const win = window.open('', '_blank');
+    if (!win) {
+      showToast('ポップアップがブロックされました。ブラウザ設定を確認してください', 'error');
+      return;
+    }
+    win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escapeHtml(title)}</title><style>
+      body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 800px; margin: 24px auto; padding: 0 16px; line-height: 1.6; }
+      h1, h2, h3, h4 { margin-top: 1.4em; }
+      pre { background: #f6f8fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+      code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+      :not(pre) > code { background: #f6f8fa; padding: 2px 4px; border-radius: 3px; }
+      table { border-collapse: collapse; }
+      th, td { border: 1px solid #ddd; padding: 6px 10px; }
+      blockquote { border-left: 4px solid #ddd; margin: 0; padding: 4px 12px; color: #555; }
+      img { max-width: 100%; }
+    </style></head><body>${html}</body></html>`);
+    win.document.close();
+    win.focus();
+    // 印刷ダイアログを起動（ユーザーがPDFとして保存可能）
+    setTimeout(() => win.print(), 250);
+  }
+
+  /**
+   * 現在のスレッド全体をMarkdownとしてエクスポート
+   */
+  function exportThreadAsMarkdown() {
+    const conv = state.conversations[state.currentConvIndex];
+    if (!conv || !conv.messages.length) {
+      showToast('エクスポート可能な会話がありません', 'error');
+      return;
+    }
+    const lines = [`# ${conv.title || '会話'}`, ''];
+    if (conv.createdAt) lines.push(`_作成日時: ${formatJSTDateTime(conv.createdAt)}_`, '');
+    conv.messages.forEach((msg) => {
+      const role = msg.role === 'user' ? 'ユーザー' : 'アシスタント';
+      const ts = msg.timestamp ? ` _(${formatJSTDateTime(msg.timestamp)})_` : '';
+      lines.push(`---`, ``, `## ${role}${ts}`, ``, msg.content || '', ``);
+    });
+    const body = lines.join('\n');
+    const base = (conv.title || 'thread')
+      .replace(/[\\/:*?"<>|]/g, '')
+      .replace(/\s+/g, '_')
+      .slice(0, 80);
+    downloadFile(`${base || 'thread'}-${getTimestamp()}.md`, body, 'text/markdown;charset=utf-8');
   }
 
   /**
@@ -2019,17 +2685,24 @@ body {
       fullQuery = `${fullQuery}\n\n[ローカルディレクトリのコンテキスト]\n${state.folderContext}`;
     }
 
-    // Upload binary files (documents and images)
+    // Upload binary files (documents and images) in parallel
     // Images are processed via LLM Vision, documents via Document Extractor
+    const binaryFiles = state.pendingFiles.filter((f) => !f.isText);
+    const uploadResults = await Promise.allSettled(
+      binaryFiles.map((file) => uploadFileToDify(file, settings))
+    );
     const uploadedFiles = [];
-    for (const file of state.pendingFiles) {
-      if (file.isText) continue;
-      try {
-        const uploaded = await uploadFileToDify(file, settings);
-        if (uploaded) uploadedFiles.push(uploaded);
-      } catch (e) {
-        console.warn('File upload failed:', file.name, e);
+    const uploadErrors = [];
+    uploadResults.forEach((res, idx) => {
+      if (res.status === 'fulfilled' && res.value) {
+        uploadedFiles.push(res.value);
+      } else if (res.status === 'rejected') {
+        uploadErrors.push(res.reason?.message || String(res.reason));
+        console.warn('File upload failed:', binaryFiles[idx]?.name, res.reason);
       }
+    });
+    if (uploadErrors.length > 0) {
+      showToast(`ファイルアップロードに失敗しました: ${uploadErrors.join(' / ')}`, 'error');
     }
 
     const body = {
@@ -2057,8 +2730,20 @@ body {
     });
 
     if (!response.ok) {
-      const errText = await response.text();
-      throw new Error(`API Error ${response.status}: ${errText}`);
+      const errText = await response.text().catch(() => '');
+      let errMsg = `API Error ${response.status}`;
+      try {
+        const errJson = JSON.parse(errText);
+        if (errJson.message) errMsg += `: ${errJson.message}`;
+        else if (errJson.error) errMsg += `: ${errJson.error}`;
+        else errMsg += `: ${errText.slice(0, 300)}`;
+      } catch {
+        if (errText) errMsg += `: ${errText.slice(0, 300)}`;
+      }
+      if (response.status === 401) errMsg += '（APIキーを設定画面で確認してください）';
+      if (response.status === 404) errMsg += '（API URLまたはエンドポイントを確認してください）';
+      if (response.status >= 500) errMsg += '（Difyサーバー側のエラーです。時間をおいて再試行してください）';
+      throw new Error(errMsg);
     }
 
     return response;
@@ -2071,17 +2756,11 @@ body {
    * @returns {Promise<Object|null>}
    */
   async function uploadFileToDify(file, settings) {
+    // dataURL→Blob はネイティブfetchで変換（atobの文字列変換より高速＆大容量対応）
+    // PDF複数枚アップロード時の atob メモリ圧迫／失敗を回避
+    const blob = await (await fetch(file.data)).blob();
+
     const formData = new FormData();
-
-    // Base64 to Blob
-    const byteString = atob(file.data.split(',')[1] || file.data);
-    const ab = new ArrayBuffer(byteString.length);
-    const ia = new Uint8Array(ab);
-    for (let i = 0; i < byteString.length; i++) {
-      ia[i] = byteString.charCodeAt(i);
-    }
-    const blob = new Blob([ab], { type: file.type });
-
     formData.append('file', blob, file.name);
     formData.append('user', getUserId());
 
@@ -2091,7 +2770,10 @@ body {
       body: formData,
     });
 
-    if (!resp.ok) return null;
+    if (!resp.ok) {
+      const errText = await resp.text().catch(() => '');
+      throw new Error(`アップロード失敗 (${resp.status}) ${file.name}: ${errText.slice(0, 200)}`);
+    }
 
     const data = await resp.json();
     const fileType = file.fileCategory === 'image' ? 'image' : 'document';
@@ -2149,6 +2831,23 @@ body {
     const decoder = new TextDecoder();
     let fullText = '';
     let buffer = '';
+    let lastRenderedText = '';
+    let rafPending = false;
+
+    const flushRender = () => {
+      if (fullText === lastRenderedText) return;
+      contentEl.innerHTML = renderMarkdown(fullText);
+      lastRenderedText = fullText;
+      scrollToBottom();
+    };
+    const scheduleRender = () => {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        flushRender();
+      });
+    };
 
     while (true) {
       const { done, value } = await reader.read();
@@ -2165,7 +2864,7 @@ body {
 
         try {
           const data = JSON.parse(jsonStr);
-          const result = handleSSEEvent(data, fullText, meta, contentEl);
+          const result = handleSSEEvent(data, fullText, meta, contentEl, scheduleRender);
           fullText = result.text;
         } catch (e) {
           console.warn('SSE parse error:', e);
@@ -2173,46 +2872,49 @@ body {
       }
     }
 
+    // 最終状態を確実に描画
+    flushRender();
+
     return { text: fullText, meta };
   }
 
   /**
    * SSEイベントを処理
+   * DOM更新は scheduleRender を経由して RAF デバウンス化。
+   * state永続化（saveConversations）はストリーム中には行わず、
+   * 呼び出し側で最終イベント後に一括保存する。
    * @param {Object} data - イベントデータ
    * @param {string} currentText - 現在のテキスト
    * @param {Object} meta - メタデータ
    * @param {HTMLElement} contentEl - コンテンツ要素
+   * @param {Function} scheduleRender - RAFデバウンスされた描画トリガ
    * @returns {{text: string}}
    */
-  function handleSSEEvent(data, currentText, meta, contentEl) {
+  function handleSSEEvent(data, currentText, meta, contentEl, scheduleRender) {
     let text = currentText;
 
     switch (data.event) {
       case 'message':
       case 'agent_message':
         text += data.answer || '';
-        contentEl.innerHTML = renderMarkdown(text);
-        scrollToBottom();
+        scheduleRender();
         break;
 
       case 'text_chunk':
         text += data.data?.text || '';
-        contentEl.innerHTML = renderMarkdown(text);
-        scrollToBottom();
+        scheduleRender();
         break;
 
       case 'message_end':
         if (data.conversation_id && state.currentConvIndex >= 0) {
           state.conversations[state.currentConvIndex].difyConversationId = data.conversation_id;
-          saveConversations();
         }
         if (data.metadata?.usage) {
           Object.assign(meta, extractUsageMetadata(data.metadata.usage));
         }
         if (!text && data.answer) {
           text = data.answer;
-          contentEl.innerHTML = renderMarkdown(text);
-          scrollToBottom();
+          scheduleRender();
         }
         break;
 
@@ -2225,8 +2927,7 @@ body {
           if (!text && data.data.outputs) {
             const out = data.data.outputs;
             text = out.answer || out.text || out.result || JSON.stringify(out);
-            contentEl.innerHTML = renderMarkdown(text);
-            scrollToBottom();
+            scheduleRender();
           }
         }
         break;
@@ -2246,18 +2947,17 @@ body {
         }
         if (!text && data.data?.outputs?.text) {
           text = data.data.outputs.text;
-          contentEl.innerHTML = renderMarkdown(text);
-          scrollToBottom();
+          scheduleRender();
         }
         if (data.data?.error) {
           text += `\n\n**Node Error (${data.data.title || ''}):** ${data.data.error}`;
-          contentEl.innerHTML = renderMarkdown(text);
+          scheduleRender();
         }
         break;
 
       case 'error':
         text += `\n\n**Error:** ${data.message || 'Unknown error'}`;
-        contentEl.innerHTML = renderMarkdown(text);
+        scheduleRender();
         break;
     }
 
@@ -2324,16 +3024,29 @@ body {
   // ============================================================================
 
   /**
-   * メッセージを送信
+   * 「続きを出力」を送信
    */
-  async function handleSend() {
-    const query = elements.userInput.value.trim();
+  function sendContinue() {
+    if (state.isGenerating) return;
+    handleSend('continue');
+  }
+
+  /**
+   * メッセージを送信
+   * @param {string} [overrideQuery] - 入力欄の代わりに送信するクエリ
+   */
+  async function handleSend(overrideQuery) {
+    const query = typeof overrideQuery === 'string'
+      ? overrideQuery
+      : elements.userInput.value.trim();
     if (!query || state.isGenerating) return;
 
     state.isGenerating = true;
     updateSendButton();
-    elements.userInput.value = '';
-    autoResizeInput();
+    if (typeof overrideQuery !== 'string') {
+      elements.userInput.value = '';
+      autoResizeInput();
+    }
 
     // Create new conversation if needed
     if (state.currentConvIndex < 0) {
@@ -2349,9 +3062,10 @@ body {
 
     // Add user message
     const conv = state.conversations[state.currentConvIndex];
-    conv.messages.push({ role: 'user', content: query });
+    const userTs = Date.now();
+    conv.messages.push({ role: 'user', content: query, timestamp: userTs });
     saveConversations();
-    appendMessageEl('user', query);
+    appendMessageEl('user', query, userTs);
     scrollToBottom();
 
     // Show typing indicator
@@ -2372,14 +3086,20 @@ body {
       const { text: fullText, meta } = result;
 
       // Save assistant message
-      conv.messages.push({ role: 'assistant', content: fullText });
+      const assistantTs = Date.now();
+      conv.messages.push({ role: 'assistant', content: fullText, timestamp: assistantTs });
       saveConversations();
 
-      // Add copy buttons, metadata and actions
+      // Add copy buttons, metadata, actions and timestamp
       if (fullText) {
         addCodeCopyButtons(contentEl);
         const metaEl = buildMetadataEl(meta);
         if (metaEl) contentEl.appendChild(metaEl);
+        const timeEl = document.createElement('div');
+        timeEl.className = 'message-time';
+        timeEl.textContent = formatJSTDateTime(assistantTs);
+        timeEl.dataset.timestamp = String(assistantTs);
+        contentEl.appendChild(timeEl);
         appendMessageActions(contentEl, fullText);
       }
 
@@ -2387,7 +3107,9 @@ body {
       if (err.name === 'AbortError') {
         contentEl.innerHTML = renderMarkdown('*（応答が中断されました）*');
       } else {
-        contentEl.innerHTML = renderMarkdown(`**エラー:** ${escapeHtml(err.message)}`);
+        const msg = err && err.message ? err.message : String(err);
+        contentEl.innerHTML = renderMarkdown(`**エラー:** ${escapeHtml(msg)}`);
+        showToast(`エラー: ${msg}`, 'error', 6000);
       }
       console.error('Chat error:', err);
     } finally {
@@ -2398,7 +3120,19 @@ body {
       state.isGenerating = false;
       state.abortController = null;
       updateSendButton();
+      // 送信完了後にtextareaへフォーカスを自動復帰
+      focusUserInput();
     }
+  }
+
+  /**
+   * モーダルが開いていない場合にユーザー入力欄へフォーカスを戻す
+   * （モーダル表示時はモーダル内要素のフォーカスを奪わない）
+   */
+  function focusUserInput() {
+    const anyModalOpen = document.querySelector('.modal:not(.hidden)');
+    if (anyModalOpen) return;
+    elements.userInput.focus();
   }
 
   // ============================================================================
@@ -2436,38 +3170,47 @@ body {
   }
 
   /**
-   * クリップボードからの貼り付けを処理（画像対応）
+   * クリップボードからの貼り付けを処理
+   * テキストデータが存在する場合はテキスト貼り付けを優先し、
+   * 画像のみのクリップボード（スクリーンショット等）の場合だけ画像添付として扱う。
+   * PowerPoint等からのコピーで画像とテキストの双方がクリップボードに
+   * 含まれる場合に、テキストが画像として扱われる問題を防ぐ。
    * @param {ClipboardEvent} e - ペーストイベント
    */
   function handleClipboardPaste(e) {
     const clipboardData = e.clipboardData;
     if (!clipboardData) return;
 
-    const items = clipboardData.items;
+    const plainText = clipboardData.getData('text/plain') || clipboardData.getData('text') || '';
+    const htmlText = clipboardData.getData('text/html') || '';
+    const hasMeaningfulText = plainText.trim().length > 0 || htmlText.trim().length > 0;
+
+    if (hasMeaningfulText) {
+      // テキストが含まれる場合はブラウザの既定のテキスト貼り付けに任せる
+      return;
+    }
+
+    const items = clipboardData.items || [];
     const imageFiles = [];
 
     for (const item of items) {
-      // 画像データのみを処理
-      if (item.type.startsWith('image/')) {
-        const file = item.getAsFile();
-        if (file) {
-          // ファイル名を生成（タイムスタンプ付き）
-          const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
-          const ext = file.type.split('/')[1] || 'png';
-          const namedFile = new File([file], `pasted-image-${timestamp}.${ext}`, {
-            type: file.type,
-          });
-          imageFiles.push(namedFile);
-        }
-      }
+      if (item.kind !== 'file') continue;
+      if (!item.type.startsWith('image/')) continue;
+      const file = item.getAsFile();
+      if (!file) continue;
+
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+      const ext = file.type.split('/')[1] || 'png';
+      const namedFile = new File([file], `pasted-image-${timestamp}.${ext}`, {
+        type: file.type,
+      });
+      imageFiles.push(namedFile);
     }
 
-    // 画像が見つかった場合は処理
     if (imageFiles.length > 0) {
-      e.preventDefault(); // テキストとしての貼り付けを防止
+      e.preventDefault();
       handleFileSelect(imageFiles);
     }
-    // 画像がない場合は通常のテキスト貼り付けを許可
   }
 
   /**
@@ -2536,6 +3279,7 @@ body {
     }
 
     elements.attachmentsPreview.classList.toggle('hidden', !hasAny);
+    renderPromptSuggestions();
   }
 
   /**
@@ -2711,19 +3455,26 @@ body {
   /**
    * 送信ボタンを更新
    */
+  const SEND_ICON_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+  const STOP_ICON_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>';
+
   function updateSendButton() {
     const btn = elements.sendBtn;
 
     if (state.isGenerating) {
       btn.disabled = false;
-      btn.textContent = '■';
+      btn.innerHTML = STOP_ICON_SVG;
       btn.classList.add('send-btn--generating');
       btn.title = '停止';
     } else {
       btn.disabled = !elements.userInput.value.trim();
-      btn.textContent = '➤';
+      btn.innerHTML = SEND_ICON_SVG;
       btn.classList.remove('send-btn--generating');
       btn.title = '送信';
+    }
+
+    if (elements.newScopeBtn) {
+      elements.newScopeBtn.disabled = state.isGenerating || state.currentConvIndex < 0;
     }
   }
 
@@ -2777,13 +3528,32 @@ body {
       updateSendButton();
     });
 
+    // welcome画面（placeholder表示時に相当）クリックで入力欄へフォーカス
+    elements.welcome.addEventListener('click', (e) => {
+      if (e.target.closest('.prompt-suggestion-btn')) return;
+      focusUserInput();
+    });
+
     elements.userInput.addEventListener('compositionstart', () => { state.isComposing = true; });
     elements.userInput.addEventListener('compositionend', () => { state.isComposing = false; });
 
     elements.userInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.shiftKey && !state.isComposing) {
+        e.preventDefault();
+        sendContinue();
+        return;
+      }
       if (e.key === 'Enter' && !e.shiftKey && !state.isComposing) {
         e.preventDefault();
         handleSend();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.shiftKey && !state.isComposing) {
+        if (document.activeElement === elements.userInput) return;
+        e.preventDefault();
+        sendContinue();
       }
     });
 
@@ -2819,7 +3589,11 @@ body {
       showWelcome();
       clearAttachments();
       elements.userInput.focus();
+      updateSendButton();
     });
+
+    // New scope (continue)
+    elements.newScopeBtn.addEventListener('click', sendContinue);
 
     // Mode selector
     elements.modeSelect.value = state.currentMode;
@@ -2851,10 +3625,12 @@ body {
     elements.settingsSave.addEventListener('click', () => {
       saveSettings(elements.settingApiUrl.value.trim(), elements.settingApiKey.value.trim());
       elements.settingsModal.classList.add('hidden');
+      focusUserInput();
     });
 
     elements.settingsCancel.addEventListener('click', () => {
       elements.settingsModal.classList.add('hidden');
+      focusUserInput();
     });
 
     // Theme toggle
@@ -2868,17 +3644,35 @@ body {
 
     elements.versionClose.addEventListener('click', () => {
       elements.versionModal.classList.add('hidden');
+      focusUserInput();
+    });
+
+    // Usage guide modal
+    elements.usageBtn.addEventListener('click', () => {
+      elements.usageModal.classList.remove('hidden');
+    });
+    elements.usageClose.addEventListener('click', () => {
+      elements.usageModal.classList.add('hidden');
+      focusUserInput();
     });
 
     // Sidebar toggle
+    const setSidebarCollapsed = (collapsed) => {
+      elements.sidebar.classList.toggle('collapsed', collapsed);
+      elements.sidebarReopen.hidden = !collapsed;
+    };
     elements.sidebarToggle.addEventListener('click', () => {
-      elements.sidebar.classList.toggle('collapsed');
+      setSidebarCollapsed(true);
+    });
+    elements.sidebarReopen.addEventListener('click', () => {
+      setSidebarCollapsed(false);
     });
 
     // Modal overlays
     document.querySelectorAll('.modal-overlay').forEach((overlay) => {
       overlay.addEventListener('click', () => {
         overlay.closest('.modal').classList.add('hidden');
+        focusUserInput();
       });
     });
 
@@ -2943,11 +3737,13 @@ body {
     renderConversationList();
     updateWelcomeMessage();
 
-    elements.userInput.focus();
-
-    // Show settings if API key not set
+    // 設定モーダル表示の判定を先に行い、モーダルの有無でフォーカス先を決定する
+    // （モーダルが上に被るのに textarea へフォーカスされる不整合を回避）
     if (!getSettings().apiKey) {
       elements.settingsModal.classList.remove('hidden');
+      elements.settingApiKey.focus();
+    } else {
+      elements.userInput.focus();
     }
 
     console.log(`Dify Chat v${CONFIG.VERSION} initialized`);
